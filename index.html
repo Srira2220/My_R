@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bubbly Chocolate Scene</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(#ffe6f0, #fff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .scene {
+      width: 900px;
+      max-width: 95%;
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      padding: 30px;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+      margin-bottom: 40px;
+      gap: 20px;
+    }
+
+    /* Chocolate character */
+    .chocolate {
+      width: 160px;
+      height: 200px;
+      background: #5a2d0c;
+      border-radius: 20px;
+      position: relative;
+      animation: melt 3s infinite alternate;
+    }
+
+    .bubble {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      background: #6b3a16;
+      border-radius: 50%;
+      top: 20px;
+    }
+    .bubble.b1 { left: 20px; }
+    .bubble.b2 { left: 60px; }
+    .bubble.b3 { left: 100px; }
+
+    .eyes {
+      position: absolute;
+      top: 70px;
+      left: 40px;
+      display: flex;
+      gap: 20px;
+    }
+
+    .eye {
+      width: 18px;
+      height: 18px;
+      background: #fff;
+      border-radius: 50%;
+      position: relative;
+    }
+
+    .eye::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: #000;
+      border-radius: 50%;
+      position: absolute;
+      top: 5px;
+      left: 5px;
+    }
+
+    .arm {
+      width: 40px;
+      height: 8px;
+      background: #5a2d0c;
+      position: absolute;
+      top: 120px;
+    }
+    .arm.left { left: -35px; }
+    .arm.right { right: -35px; }
+
+    .leg {
+      width: 10px;
+      height: 30px;
+      background: #5a2d0c;
+      position: absolute;
+      bottom: -30px;
+    }
+    .leg.l1 { left: 40px; }
+    .leg.l2 { right: 40px; }
+
+    /* Characters */
+    .girl, .boy {
+      text-align: center;
+    }
+
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: #ffd6e8;
+      margin: auto;
+      position: relative;
+    }
+
+    .boy .avatar { background: #d6e8ff; }
+
+    .name {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    /* Speech bubbles */
+    .speech {
+      max-width: 260px;
+      background: #fff3cd;
+      border-radius: 15px;
+      padding: 15px;
+      position: relative;
+      font-size: 14px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      animation: pop 0.6s ease;
+    }
+
+    .speech::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 30px;
+      border-width: 10px 10px 0;
+      border-style: solid;
+      border-color: #fff3cd transparent transparent;
+    }
+
+    @keyframes melt {
+      from { transform: translateY(0); }
+      to { transform: translateY(5px); }
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .controls {
+      text-align: center;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      background: #ff5fa2;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover { background: #e94b8f; }
+  </style>
+</head>
+<body>
+  <div class="scene">
+
+    <!-- Scene 1: Chocolate talks to Srira -->
+    <div class="row" id="scene1">
+      <div class="chocolate">
+        <div class="bubble b1"></div>
+        <div class="bubble b2"></div>
+        <div class="bubble b3"></div>
+        <div class="eyes">
+          <div class="eye"></div>
+          <div class="eye"></div>
+        </div>
+        <div class="arm left"></div>
+        <div class="arm right"></div>
+        <div class="leg l1"></div>
+        <div class="leg l2"></div>
+      </div>
+
+      <div class="girl">
+        <div class="speech">
+          Osey nuvvu nannu mi vadiki pampinchavu kani vadu matram nannu tina kunda oka mula padesade 😭<br><br>
+          Nenu karigipotunna… konchem cheppave twaraga tinamani!
+        </div>
+        <div class="avatar"></div>
+        <div class="name">Srira</div>
+      </div>
+    </div>
+
+    <!-- Scene 2: Srira talks to Rahul -->
+    <div class="row" id="scene2" style="display:none;">
+      <div class="girl">
+        <div class="speech">
+          Kanna 😠 eat bubbly fastly… it’s melting!
+        </div>
+        <div class="avatar"></div>
+        <div class="name">Srira</div>
+      </div>
+
+      <div class="boy">
+        <div class="speech">
+          Ok Bangaram ❤️
+        </div>
+        <div class="avatar"></div>
+        <div class="name">Rahul</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button onclick="nextScene()">Next</button>
+    </div>
+
+  </div>
+
+  <script>
+    let step = 1;
+    function nextScene() {
+      if (step === 1) {
+        document.getElementById('scene1').style.display = 'none';
+        document.getElementById('scene2').style.display = 'flex';
+        step = 2;
+      }
+    }
+  </script>
+</body>
+</html>
